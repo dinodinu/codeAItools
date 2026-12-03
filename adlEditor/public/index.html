@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ADL Airport Layout Editor</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="toolbar">
+      <div class="group">
+        <label for="pathInput">File</label>
+        <input id="pathInput" type="text" spellcheck="false" />
+        <button id="loadBtn">Load</button>
+        <button id="saveBtn" disabled>Save</button>
+        <button id="undoBtn" disabled title="Undo last change (Ctrl/Cmd+Z)">Undo</button>
+        <button id="discardBtn">Discard changes</button>
+        <span id="status">—</span>
+      </div>
+      <div class="group">
+        <button id="fitBtn">Fit view</button>
+        <label class="toggle"><input type="checkbox" id="editModeChk" /> Edit mode</label>
+        <span class="hint">Click = select · drag a point to move it · <kbd>Ctrl/Cmd</kbd>+drag outline = move shape · <kbd>Alt</kbd>+click a point = delete it · double-click outline = insert a point.</span>
+      </div>
+      <div class="group" id="rotateGroup">
+        <label for="rotationSlider">Rotate</label>
+        <button id="rotateLeftBtn" title="Rotate 15° counter-clockwise ([)">⟲ 15°</button>
+        <input id="rotationSlider" type="range" min="-180" max="180" value="0" step="1" />
+        <button id="rotateRightBtn" title="Rotate 15° clockwise (])">⟳ 15°</button>
+        <span id="rotationValue">0°</span>
+        <button id="resetRotationBtn" title="Reset to north-up (0)">Reset</button>
+        <span class="hint">Or hold <kbd>Shift</kbd> and drag on the canvas to rotate freely.</span>
+      </div>
+      <div class="group" id="drawGroup">
+        <label for="addTypeSelect">Add</label>
+        <select id="addTypeSelect">
+          <option value="polygon">Polygon (intersection)</option>
+          <option value="polyline">Polyline (taxiway)</option>
+          <option value="marker">Marker (routing point)</option>
+        </select>
+        <button id="addStartBtn">Start drawing</button>
+        <button id="addFinishBtn" disabled>Finish (Enter)</button>
+        <button id="addCancelBtn" disabled>Cancel (Esc)</button>
+        <span id="drawHint" class="hint"></span>
+      </div>
+    </header>
+    <div id="main">
+      <aside id="sidebar">
+        <h3>Layers</h3>
+        <div id="layerList"></div>
+        <h3>Selection</h3>
+        <div id="selectionInfo">Nothing selected</div>
+        <button id="deleteSelectedBtn" disabled>Delete selected (Del)</button>
+      </aside>
+      <canvas id="canvas"></canvas>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
